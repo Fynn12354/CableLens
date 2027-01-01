@@ -1,6 +1,5 @@
 using System; using System.Collections.Generic; using System.Text; using Microsoft.Win32.SafeHandles;
 using D = System.Collections.Generic.Dictionary<string, object>;
-// USB-Buchsen und Geräte über die USB-Hubs von Windows
 static class Usb {
   public static string Info = ""; public static List<D> A = new List<D>();
   static readonly string[] Speeds = { "1,5 Mbit/s", "12 Mbit/s", "480 Mbit/s", "5 Gbit/s+" };
