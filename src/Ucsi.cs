@@ -1,7 +1,6 @@
 using System; using System.Collections.Generic; using System.Diagnostics; using System.Runtime.InteropServices; using System.Text; using System.Threading;
 using Microsoft.Win32; using Microsoft.Win32.SafeHandles;
 using D = System.Collections.Generic.Dictionary<string, object>;
-// Direkter Zugriff auf die UCSI-Testschnittstelle von Windows. Protokolldetails nach dbhq-uk/portmark (MIT).
 static class U {
   [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)] static extern int CM_Get_Device_Interface_ListW(ref Guid g, string id, byte[] buf, int len, int flags);
   [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern SafeFileHandle CreateFileW(string n, uint a, uint s, IntPtr sec, uint disp, uint fl, IntPtr t);
@@ -69,7 +68,6 @@ static class U {
       var cap = Cmd(6);
       if (cap.Length >= 16) caps = cap;
       features = cap.Length > 7 ? cap[5] | cap[6] << 8 | cap[7] << 16 : 0;
-      // Beim Start einmal alle Anschlüsse abfragen, auch leere
       if (inventory == "") {
         int st = Log.Length;
         for (ulong c = 1; cap.Length > 4 && c <= (ulong)(cap[4] & 0x7F); c++) Cmd(0x07 | c << 16);
@@ -107,8 +105,6 @@ static class U {
       + (de ? "\r\nVolle Kapazität: " : "\r\nFull capacity: ") + (max / 1000.0).ToString("0.#") + " Wh";
   }
   static int home = -1; static Dictionary<int, D> seen = new Dictionary<int, D>(); static DateTime liveSince; static DateTime[] since = new DateTime[0]; static bool[] had = new bool[0];
-  // Controller-Daten der Buchse zuordnen, die zur gleichen Zeit ein Datengerät bekommen hat, und dort behalten
-  static object[] Map(List<object> ucsi, List<string> jacks) {
     if (jacks.Count < 2) return ucsi.ToArray();
     int n = jacks.Count, fresh = -1; var now = DateTime.Now; bool first = since.Length != n;
     if (first) { since = new DateTime[n]; had = new bool[n]; home = -1; }
