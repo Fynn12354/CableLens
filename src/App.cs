@@ -35,7 +35,6 @@ class App : Form {
   }
   static object G(object o, string path) { foreach (var k in path.Split(new[] { '.' })) { var d = o as Dictionary<string, object>; if (d == null || !d.TryGetValue(k, out o)) return null; } return o; }
   static double? N(object o) { return o == null ? (double?)null : Convert.ToDouble(o); }
-  // Einträge nur, wenn sich wirklich etwas ändert
   void Add(string text) {
     var line = DateTime.Now.ToString("HH:mm:ss") + "   " + text + "\r\n"; history += line;
     if (box != null && !box.IsDisposed) box.AppendText(Lang.Tr(line));
@@ -62,7 +61,6 @@ class App : Form {
     bool charging = Array.Exists(ports, x => Is(x, "connected") && "PC wird geladen".Equals(G(x, "role")));
     timer.Interval = charging ? 1500 : 3000; paint.Enabled = charging;
     int used = Array.FindAll(ports, x => Is(x, "connected")).Length;
-    // Nur nach mehreren Geräten: den übrig gebliebenen Anschluss einmal neu einlesen
     if (used >= 2) multi = true;
     else if (multi) { multi = false; Add("Neu eingelesen"); AfterMulti(); }
   }
