@@ -1,5 +1,4 @@
 #Requires -RunAsAdministrator
-# Signiert CableLens.exe mit einem Zertifikat, das nur auf diesem PC gilt. Danach wird der private Schluessel geloescht.
 $ErrorActionPreference = 'Stop'
 $exe = Join-Path $PSScriptRoot 'CableLens.exe'
 $c = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=CableLens (local)' -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddYears(3)
